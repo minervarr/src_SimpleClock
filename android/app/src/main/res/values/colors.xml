@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <!-- Same as the UI background drawn by ClockView (UI.md §Colours). -->
-    <color name="clock_bg">#FF0A0A0A</color>
-</resources>
