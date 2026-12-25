@@ -13,10 +13,15 @@ arch=('any')
 url="https://github.com/minervarr/src_SimpleClock"
 license=('AGPL3')
 depends=('android-tools' 'bash')
-makedepends=('jdk17-openjdk')
+makedepends=('jdk17-openjdk' 'python')
 options=('!strip')
 
 _src="${SIMPLECLOCK_SRC:-$startdir/../..}"
+
+prepare() {
+  # ae_mp3 needs the pinned mpg123/LAME tarballs (not in git): fetch them once.
+  ( cd "$_src/framework/audio_engine" && python3 initialize_files.py )
+}
 
 build() {
   cd "$_src/android"
