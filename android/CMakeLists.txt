@@ -75,7 +75,7 @@ vce_compile_slang(clock_vk_canvas_shaders ${SHADER_DIR}
 # ── the app ──
 # GLOB is acceptable: these directories are small and owned by this repo (BUILD.md).
 file(GLOB GUI_SRC ${REPO_ROOT}/gui/src/*.cc ${REPO_ROOT}/gui/src/screens/*.cc)
-file(GLOB PLAT_SRC ${REPO_ROOT}/platform/android/*.cc)
+file(GLOB PLAT_SRC ${CMAKE_CURRENT_LIST_DIR}/platform/*.cc)
 add_library(simple_clock SHARED
     src/main.cc
     ${GUI_SRC}
@@ -86,7 +86,7 @@ target_include_directories(simple_clock PRIVATE
     ${NATIVE_APP_GLUE}
     ${VKC}/platform/android
     ${REPO_ROOT}/gui/src
-    ${REPO_ROOT}/platform/android
+    ${CMAKE_CURRENT_LIST_DIR}/platform
     ${REPO_ROOT}/framework/audio_engine
     ${CMAKE_CURRENT_SOURCE_DIR}/generated)
 target_link_libraries(simple_clock
