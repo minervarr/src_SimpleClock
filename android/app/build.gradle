@@ -46,11 +46,11 @@ android {
 
     // AppShellActivity.java (the NativeActivity subclass MainActivity extends) lives
     // in app_shell; its own CMake cannot compile Java, so Gradle does.
-    // The shared checkout is the sibling repository ../src_VkCanvasLbLaw; override it with the
-    // Gradle property VK_CANVAS_DIR (-PVK_CANVAS_DIR=/path/to/src_VkCanvasLbLaw). The same
+    // The shared checkout is the sibling repository ../src-vulkan-canvas-engine; override it with the
+    // Gradle property VK_CANVAS_DIR (-PVK_CANVAS_DIR=/path/to/src-vulkan-canvas-engine). The same
     // property is forwarded to CMake so Java and C++ always read the same checkout.
     def vkCanvasDir = project.hasProperty('VK_CANVAS_DIR') ? project.property('VK_CANVAS_DIR')
-                    : file('../../../src_VkCanvasLbLaw').absolutePath
+                    : file('../../../src-vulkan-canvas-engine').absolutePath
     sourceSets {
         main.java.srcDirs += vkCanvasDir + '/app_shell/platform/android/java'
     }
