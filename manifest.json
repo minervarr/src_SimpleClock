@@ -1,0 +1,42 @@
+{
+  "name": "simpleClock",
+  "label": "Clock",
+  "applicationId": "io.nava.simpleclock",
+  "nativeLibrary": "simple_clock",
+  "version": "1.0.0",
+  "milestone": "M2",
+  "platforms": [
+    "android"
+  ],
+  "minSdk": 28,
+  "targetSdk": 36,
+  "framework": {
+    "vk_canvas": {
+      "path": "../src_VkCanvasLbLaw",
+      "url": "https://github.com/minervarr/src_VkCanvasLbLaw.git",
+      "shared": "one checkout next to the apps (no per-app copy); also ../src_VulkanFontEngine and ../src_VkCompute",
+      "since": "M0",
+      "includes": [
+        "app_shell"
+      ]
+    },
+    "audio_engine": {
+      "path": "framework/audio_engine",
+      "url": "https://github.com/minervarr/src_AudioEngine.git",
+      "pin": "7ade2e0",
+      "since": "M1"
+    },
+    "archive_engine": {
+      "path": "framework/archive_engine",
+      "url": "https://github.com/minervarr/src_ArchiveEngine",
+      "pin": "af4fa59",
+      "since": "M2"
+    },
+    "fonts": {
+      "path": "assets/fonts",
+      "url": "https://github.com/minervarr/fonts",
+      "pin": "0bb1f80",
+      "since": "M0"
+    }
+  }
+}

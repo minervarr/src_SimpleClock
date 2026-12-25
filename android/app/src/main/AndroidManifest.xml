@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- M1: exact alarms (ADR-004). USE_EXACT_ALARM (33+) is install-time for alarm
+         clocks; SCHEDULE_EXACT_ALARM covers 31-32 (default-granted, revocable). -->
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"
+        android:maxSdkVersion="32" />
+
+    <!-- ADR-021: the alarm fires a broadcast to AlarmReceiver, which starts AlarmService
+         as a foreground service (mediaPlayback) with a full-screen-intent notification.
+         POST_NOTIFICATIONS: without it Android 13+ drops the full-screen intent.
+         WAKE_LOCK: the ring thread must run with the screen off. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- ADR-022: speak-the-time asks the user once to exempt the app from battery
+         optimization (sideload only; Play would restrict this permission). -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
+    <!-- M2: the in-app browser reads music with plain paths (ADR-011). Requested only
+         when the user opens "Choose sound", never at startup. -->
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
+        tools:ignore="ScopedStorage" />
+
+    <!-- The app's only ACTIVITY (ADR-002; ADR-021 adds the receiver and service below). singleTask + the full configChanges list:
+         if the activity were ever recreated, android_main would return and the app
+         would die (learned in Matrix_Player). showWhenLocked/turnScreenOn put the ring
+         screen over the keyguard with the screen on when the alarm launches us. -->
+    <!-- enableOnBackInvokedCallback=false: with targetSdk 36 predictive back is on by
+         default and KEYCODE_BACK is no longer dispatched, so the native side could
+         never claim Back on the Ring/Edit screens (ADR-018, platform/android/back_key). -->
+    <application android:label="Clock" android:theme="@style/ClockTheme"
+        android:enableOnBackInvokedCallback="false">
+        <activity
+            android:name="io.nava.simpleclock.MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|keyboard|navigation|uiMode|density|fontScale|locale|layoutDirection|touchscreen|colorMode"
+            android:label="Clock">
+            <meta-data android:name="android.app.lib_name" android:value="simple_clock" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <receiver android:name="io.nava.simpleclock.AlarmReceiver" android:exported="false" />
+        <service android:name="io.nava.simpleclock.AlarmService" android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+    </application>
+</manifest>
