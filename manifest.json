@@ -12,9 +12,9 @@
   "targetSdk": 36,
   "framework": {
     "vk_canvas": {
-      "path": "../src-vulkan-canvas-engine",
-      "url": "https://github.com/minervarr/src-vulkan-canvas-engine.git",
-      "shared": "one checkout next to the apps (no per-app copy); also ../src-vulkan-font-engine and ../src-vulkan-compute-engine",
+      "path": "../src_VkCanvasLbLaw",
+      "url": "https://github.com/minervarr/src_VkCanvasLbLaw.git",
+      "shared": "one checkout next to the apps (no per-app copy); also ../src_VulkanFontEngine and ../src_VkCompute",
       "since": "M0",
       "includes": [
         "app_shell"
@@ -22,13 +22,13 @@
     },
     "audio_engine": {
       "path": "framework/audio_engine",
-      "url": "https://github.com/minervarr/src-audio-engine.git",
+      "url": "https://github.com/minervarr/src_AudioEngine.git",
       "pin": "7ade2e0",
       "since": "M1"
     },
     "archive_engine": {
       "path": "framework/archive_engine",
-      "url": "https://github.com/minervarr/src-archive-engine",
+      "url": "https://github.com/minervarr/src_ArchiveEngine",
       "pin": "af4fa59",
       "since": "M2"
     },
